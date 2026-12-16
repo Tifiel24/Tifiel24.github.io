@@ -7,297 +7,406 @@
 <meta name="description" content="Portfolio de Félix Aubertin, étudiant en programmation de jeux vidéo à l'UQAT. Programmeur gameplay sur Wizboyz (Nintendo Switch).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter+Tight:wght@800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#0f1115; --panel:#171a21; --line:#262b36; --ink:#eceef3; --muted:#9aa3b2;
-    --accent:#e8b04b; --accent-ink:#1a1407; --link:#f1c46e;
+    --accent:#e8b04b; --accent-ink:#1a1407;
+    --paper:#f1ece2; --paper-ink:#15171c; --paper-muted:#6d6a63; --paper-line:#15171c26; --gold-deep:#a8740f;
+    --display:"Inter Tight","Arial Narrow",Arial,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
-  a{color:var(--link)}
-  .wrap{max-width:980px;margin:0 auto;padding:0 24px}
-  header.top{position:sticky;top:0;z-index:5;background:rgba(15,17,21,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
-  .brand{font-family:Fraunces,serif;font-weight:800;font-size:18px;letter-spacing:.2px;color:var(--ink);text-decoration:none}
-  nav{display:flex;gap:20px;align-items:center;font-size:14px}
-  nav a{color:var(--muted);text-decoration:none}
-  nav a:hover{color:var(--ink)}
-  .lang{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:4px 12px;font:600 12px Inter,sans-serif;cursor:pointer}
-  .hero{padding:88px 0 56px}
-  .eyebrow{color:var(--accent);font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
-  h1{font-family:Fraunces,serif;font-weight:800;font-size:clamp(40px,7vw,68px);line-height:1.05;margin:12px 0 18px}
-  .lede{font-size:19px;color:#cfd4de;max-width:680px;margin:0}
-  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-  .btn{display:inline-block;padding:11px 18px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line);color:var(--ink)}
-  .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-  .facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:40px;color:var(--muted);font-size:14px}
-  .facts b{display:block;color:var(--ink);font-size:16px}
-  section{padding:56px 0;border-top:1px solid var(--line)}
-  h2{font-family:Fraunces,serif;font-weight:600;font-size:30px;margin:0 0 24px}
-  .feature{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-  .feature .cover{aspect-ratio:16/9;background-color:#2a2140;background-size:cover;background-position:center;position:relative}
-  .feature .cover .badge{position:absolute;z-index:1;left:16px;bottom:16px;background:#e60012;color:#fff;font:600 12px Inter,sans-serif;padding:5px 10px;border-radius:6px}
-  .feature .body{padding:28px}
-  .feature h3{font-family:Fraunces,serif;font-size:28px;margin:0 0 4px}
-  .meta{color:var(--muted);font-size:14px;margin-bottom:16px}
-  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
-  .tags li{font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:#cfd4de}
-  .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:8px}
-  .cols h4{margin:0 0 6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-  ul.clean{margin:0;padding-left:18px}
-  ul.clean li{margin:4px 0}
-  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
-  .card h3{font-family:Fraunces,serif;font-size:22px;margin:0 0 4px}
-  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .skills h4{margin:0 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-  .pieces-h{margin:22px 0 6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-  .pieces-p{margin:0 0 12px;color:#cfd4de;font-size:15px}
-  .pieces{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-  .pieces figure{margin:0;background:#2b2d31;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+  .mono{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+
+  /* Barre du haut */
+  header.top{position:fixed;inset:0 0 auto 0;z-index:10;background:rgba(15,17,21,.82);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+  .brand{font:600 11px/1.25 var(--mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+  .brand b{display:block;color:var(--accent);font-weight:500}
+  nav .links{display:flex;gap:30px}
+  nav a{font:600 11px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--ink)}
+  nav a:hover{color:var(--accent)}
+  .lang{background:none;border:0;cursor:pointer;font:600 11px Inter,sans-serif;letter-spacing:.12em;color:var(--muted);padding:6px 0}
+  .lang .on{color:var(--accent)}
+
+  /* Hero vidéo plein écran */
+  .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:#000}
+  .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,17,21,.35) 0%,rgba(15,17,21,.15) 40%,rgba(15,17,21,.92) 100%);pointer-events:none}
+  .hero .wrap{position:relative;z-index:1;width:100%;padding-top:120px;padding-bottom:56px}
+  .eyebrow{color:var(--accent);font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+  h1{font:900 clamp(56px,11vw,150px)/.88 var(--display);letter-spacing:-.045em;text-transform:uppercase;margin:18px 0 18px;text-shadow:0 6px 40px rgba(0,0,0,.45)}
+  .role{font:600 clamp(14px,1.6vw,18px) Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;margin:0 0 22px}
+  .lede{font-size:17px;color:#d6dae3;max-width:640px;margin:0}
+  .lede b{color:#fff}
+  .cta{display:flex;flex-wrap:wrap;gap:28px;margin-top:30px;align-items:center}
+  .ulink{display:inline-flex;gap:14px;align-items:center;padding:0 0 9px;border-bottom:1px solid currentColor;font:600 12px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+  .ulink .arr{color:var(--accent)}
+  .ulink:hover{color:var(--accent)}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:48px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);color:var(--muted);font-size:13px}
+  .facts b{display:block;color:var(--ink);font:800 20px var(--display);letter-spacing:-.01em}
+  .reel-btn{position:absolute;z-index:2;right:32px;bottom:180px;width:96px;height:96px;border-radius:50%;border:0;background:var(--paper);color:var(--paper-ink);font:700 9px/1.25 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .reel-btn i{display:block;font-style:normal;font-size:16px;margin-bottom:3px}
+
+  /* Sections */
+  .kicker{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 30px}
+  h2{font:900 clamp(44px,7vw,92px)/.9 var(--display);letter-spacing:-.04em;text-transform:uppercase;margin:0 0 40px}
+
+  /* Projets : fond papier */
+  .paper{background:var(--paper);color:var(--paper-ink);padding:96px 0 110px}
+  .paper .kicker{color:var(--gold-deep)}
+  .proj{margin-bottom:88px}
+  .media{position:relative;background:#000;overflow:hidden}
+  .media video,.media img.cover{display:block;width:100%;height:auto}
+  .media::after{content:"";position:absolute;inset:14px;border:1px solid rgba(255,255,255,.45);pointer-events:none}
+  .media .num{position:absolute;z-index:1;left:28px;top:24px;color:#fff;font:500 12px var(--mono);text-shadow:0 1px 6px rgba(0,0,0,.6)}
+  .media .eng{position:absolute;z-index:1;left:28px;bottom:24px;color:#fff;font:500 11px var(--mono);letter-spacing:.06em;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+  .media .badge{position:absolute;z-index:1;right:28px;bottom:22px;background:#e60012;color:#fff;font:600 11px Inter,sans-serif;padding:5px 10px;border-radius:4px}
+  .media .go{position:absolute;z-index:1;right:26px;top:22px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.85);color:#fff;display:grid;place-items:center;text-decoration:none;font-size:17px;background:rgba(0,0,0,.25)}
+  .media .go:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .phead{display:flex;justify-content:space-between;gap:20px;margin:22px 0 6px;color:var(--paper-muted);font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+  h3{font:900 clamp(32px,4.4vw,56px)/.95 var(--display);letter-spacing:-.04em;text-transform:uppercase;margin:0 0 16px}
+  .pbody{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:start}
+  .pbody p{margin:0 0 14px;color:#4a4740;font-size:16px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 0;padding:0;list-style:none}
+  .tags li{font:500 12px Inter,sans-serif;border:1px solid var(--paper-line);border-radius:999px;padding:4px 11px;color:var(--paper-ink);background:#fff8}
+  .tags li:first-child{background:var(--paper-ink);border-color:var(--paper-ink);color:var(--paper)}
+  .notes h4{margin:0 0 8px;font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gold-deep)}
+  .notes ul{margin:0 0 22px;padding:2px 0 2px 16px;list-style:none;border-left:2px solid var(--accent)}
+  .notes li{margin:5px 0;font-size:14.5px;color:#3d3a34}
+  .actions{margin-top:24px}
+  .paper .ulink .arr{color:var(--gold-deep)}
+  .paper .ulink:hover{color:var(--gold-deep)}
+  .sub{display:flex;align-items:baseline;gap:18px;margin:20px 0 40px;padding-top:28px;border-top:1px solid var(--paper-line)}
+  .sub h2{font-size:clamp(34px,4.6vw,56px);margin:0}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+  .duo .proj{margin-bottom:0}
+  .plain{border:1px solid var(--paper-line);padding:28px 30px;background:#fff6}
+  .plain h3{font-size:clamp(26px,3vw,38px)}
+  .plain p{margin:0;color:#4a4740}
+  .pieces-h{margin:26px 0 6px;font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gold-deep)}
+  .pieces-p{margin:0 0 14px;color:#4a4740;font-size:15px}
+  .pieces{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+  .pieces figure{margin:0;background:#2b2d31;overflow:hidden}
   .pieces img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
-  .pieces figcaption{font:600 12px Inter,sans-serif;color:#cfd4de;padding:7px 10px}
-  @media (max-width:720px){.pieces{grid-template-columns:repeat(2,1fr)}}
-  footer{padding:40px 0 60px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+  .pieces figcaption{font:500 10.5px var(--mono);color:#e8e3d8;padding:7px 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* Sections sombres */
+  .dark{padding:110px 0}
+  .split{display:grid;grid-template-columns:200px 1fr;gap:40px}
+  .side .n{font:500 12px var(--mono);color:var(--accent)}
+  .side .t{font:500 12px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#cfd4de;margin-top:6px}
+  .rows{border-top:1px solid var(--line)}
+  .row{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:18px 0;border-bottom:1px solid var(--line)}
+  .row h4{margin:2px 0 0;font:600 11px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+  .row ul{margin:0;padding:0;list-style:none;color:#d6dae3}
+  .row li{margin:0 0 5px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:13.5px;margin:0}
+  .intro{font:italic 500 clamp(20px,2.2vw,26px)/1.4 Fraunces,serif;color:#e6e8ee;max-width:760px;margin:0 0 40px}
+
+  /* Contact : bloc or */
+  .gold{background:var(--accent);color:var(--accent-ink);padding:80px 0 40px}
+  .gold .kicker{color:var(--accent-ink)}
+  .gold h2{font-size:clamp(64px,12vw,170px);margin:40px 0 50px}
+  .gold .contact{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:30px}
+  .gold .contact p{margin:0 0 14px;font-size:18px;max-width:380px}
+  .gold .ulink{font-size:13px;min-width:300px;justify-content:space-between}
+  .gold .ulink .arr{color:var(--accent-ink)}
+  .gold .ulink:hover{color:#fff}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-top:80px;padding-top:20px;border-top:1px solid rgba(26,20,7,.25);font-size:12px}
+  .foot nav{display:flex;gap:22px}
+  .foot a{font:600 11px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+
   [data-en]{display:none}
   html[lang=en] [data-fr]{display:none}
   html[lang=en] [data-en]{display:revert}
-  @media (max-width:720px){
-    nav .links{display:none}
-    .cols,.grid,.skills{grid-template-columns:1fr}
-    .hero{padding:56px 0 40px}
+
+  @media (max-width:900px){
+    .pbody,.duo,.split{grid-template-columns:1fr;gap:24px}
+    .pieces{grid-template-columns:repeat(3,1fr)}
+    .facts{grid-template-columns:repeat(2,1fr)}
   }
+  @media (max-width:640px){
+    .wrap{padding:0 20px}
+    nav .links{display:none}
+    .row{grid-template-columns:1fr;gap:8px}
+    .pieces{grid-template-columns:repeat(2,1fr)}
+    .reel-btn{display:none}
+    .media::after{inset:8px}
+    .media .num{left:18px;top:14px}.media .eng{left:18px;bottom:14px}.media .badge{right:16px;bottom:12px}.media .go{right:14px;top:12px}
+    .paper,.dark{padding:72px 0}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#">Félix Aubertin</a>
-    <nav>
-      <span class="links" style="display:flex;gap:20px">
+    <a class="brand" href="#">Félix Aubertin<b><span data-fr>Programmeur gameplay</span><span data-en>Gameplay programmer</span></b></a>
+    <nav style="display:flex;gap:34px;align-items:center">
+      <span class="links">
         <a href="#projets"><span data-fr>Projets</span><span data-en>Projects</span></a>
         <a href="#competences"><span data-fr>Compétences</span><span data-en>Skills</span></a>
+        <a href="#parcours"><span data-fr>Parcours</span><span data-en>Background</span></a>
         <a href="#contact">Contact</a>
+        <a href="cv-felix-aubertin.pdf">CV</a>
       </span>
-      <button class="lang" id="lang" aria-label="Changer de langue / Switch language">EN</button>
+      <button class="lang" id="lang" aria-label="Changer de langue / Switch language"><span class="fr">FR</span> / <span class="en">EN</span></button>
     </nav>
   </div>
 </header>
 
-<main class="wrap">
-  <div class="hero">
+<section class="hero">
+  <video id="reel" src="media/reel.mp4" poster="media/reel.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+  <button class="reel-btn" id="reelBtn" type="button"><i>❚❚</i><span data-fr>Arrêter la vidéo</span><span data-en>Pause video</span></button>
+  <div class="wrap">
     <div class="eyebrow"><span data-fr>Bac en création de jeux vidéo, profil programmation · UQAT</span><span data-en>BA in video game creation, programming track · UQAT</span></div>
-    <h1><span data-fr>Programmeur gameplay et physique</span><span data-en>Gameplay &amp; physics programmer</span></h1>
+    <h1>Félix<br>Aubertin</h1>
+    <p class="role"><span data-fr>Programmeur gameplay et physique</span><span data-en>Gameplay &amp; physics programmer</span></p>
     <p class="lede">
       <span data-fr>Étudiant de 2e année en création de jeux vidéo, profil programmation. J'ai été lead et programmeur gameplay sur <b>Wizboyz</b>, un jeu multijoueur local publié sur le Nintendo eShop, né d'un game jam que notre équipe a remporté. C'est sur ce projet que j'ai vraiment découvert la programmation. Depuis, j'ai beaucoup travaillé sur des systèmes physiques : combat physique, ressorts, corps mous.</span>
       <span data-en>Second-year video game creation student, programming track. I was project lead and gameplay programmer on <b>Wizboyz</b>, a local multiplayer game released on the Nintendo eShop that grew out of a game jam our team won. That project is where I truly discovered programming. Since then, I've worked a lot on physics systems: physical combat, springs, soft bodies.</span>
     </p>
     <div class="cta">
-      <a class="btn primary" href="#projets"><span data-fr>Voir les projets</span><span data-en>See projects</span></a>
-      <a class="btn" href="cv-felix-aubertin.pdf"><span data-fr>Télécharger le CV</span><span data-en>Download résumé (FR)</span></a>
-      <a class="btn" href="mailto:felixaubertin@gmail.com">felixaubertin@gmail.com</a>
+      <a class="ulink" href="#projets"><span data-fr>Voir les projets</span><span data-en>See projects</span> <span class="arr">↘</span></a>
+      <a class="ulink" href="cv-felix-aubertin.pdf"><span data-fr>Télécharger le CV</span><span data-en>Download résumé (FR)</span> <span class="arr">↗</span></a>
+      <a class="ulink" href="mailto:felixaubertin@gmail.com">felixaubertin@gmail.com <span class="arr">↗</span></a>
     </div>
     <div class="facts">
       <div><b>Nintendo Switch</b><span data-fr>1 jeu publié</span><span data-en>1 shipped game</span></div>
-      <div><b><span data-fr>2 game jams</span><span data-en>2 game jams</span></b><span data-fr>remportés ou primés</span><span data-en>won or awarded</span></div>
+      <div><b>2 game jams</b><span data-fr>remportés ou primés</span><span data-en>won or awarded</span></div>
       <div><b>Unity · Unreal · Perforce</b><span data-fr>outils principaux</span><span data-en>main tools</span></div>
       <div><b>2028</b><span data-fr>fin des études prévue</span><span data-en>expected graduation</span></div>
     </div>
   </div>
+</section>
 
-  <section id="projets">
-    <h2><span data-fr>Projets</span><span data-en>Projects</span></h2>
+<section class="paper" id="projets">
+  <div class="wrap">
+    <p class="kicker">01 · <span data-fr>Projets</span><span data-en>Projects</span></p>
 
-    <article class="feature">
-      <div class="cover" style="background:#000">
-        <video src="media/wizboyz.mp4" poster="media/wizboyz.jpg" autoplay muted loop playsinline style="display:block;width:100%;height:100%;object-fit:cover"></video>
+    <article class="proj">
+      <div class="media">
+        <video src="media/wizboyz.mp4" poster="media/wizboyz.jpg" autoplay muted loop playsinline></video>
+        <span class="num">01</span>
+        <span class="eng">Unity / 2026</span>
         <span class="badge">Nintendo Switch · eShop</span>
+        <a class="go" href="https://www.nintendo.com/us/store/products/wizboyz-switch/" target="_blank" rel="noopener" aria-label="Nintendo eShop">↗</a>
       </div>
-      <div class="body">
-        <h3>Wizboyz</h3>
-        <div class="meta">
-          <span data-fr>Unity · Nintendo Switch · sorti le 31 août 2026 · éditeur : UQAT · équipe de 11 personnes (3 programmeurs, 5 artistes, 3 designers)</span>
-          <span data-en>Unity · Nintendo Switch · released August 31, 2026 · publisher: UQAT · team of 11 (3 programmers, 5 artists, 3 designers)</span>
+      <div class="phead"><span><span data-fr>Multijoueur local · sorti le 31 août 2026 · éditeur : UQAT</span><span data-en>Local multiplayer · released August 31, 2026 · publisher: UQAT</span></span><span><span data-fr>Équipe de 11</span><span data-en>Team of 11</span></span></div>
+      <h3>Wizboyz</h3>
+      <div class="pbody">
+        <div>
+          <p>
+            <span data-fr>Un jeu de duels de sorciers en multijoueur local (2 à 4 joueurs) : chacun personnalise l'équipement et l'apparence de son sorcier, puis on s'affronte jusqu'au dernier debout. Le projet est né d'un game jam remporté à l'hiver 2026, puis a été poursuivi jusqu'à sa sortie sur le Nintendo eShop.</span>
+            <span data-en>A local multiplayer wizard-dueling game (2 to 4 players): everyone customizes their wizard's gear and look, then it's last one standing. It started as a game jam we won in winter 2026 and was carried all the way to release on the Nintendo eShop.</span>
+          </p>
+          <p class="mono" style="color:var(--paper-muted);font-size:11px"><span data-fr>Unity · Nintendo Switch · 3 programmeurs, 5 artistes, 3 designers</span><span data-en>Unity · Nintendo Switch · 3 programmers, 5 artists, 3 designers</span></p>
+          <ul class="tags"><li>Unity</li><li>C#</li><li>Gameplay</li><li>Profiler</li><li>Cinemachine</li><li>Nintendo Switch</li><li>Lead</li></ul>
+          <div class="actions"><a class="ulink" href="https://www.nintendo.com/us/store/products/wizboyz-switch/" target="_blank" rel="noopener"><span data-fr>Page Nintendo eShop</span><span data-en>Nintendo eShop page</span> <span class="arr">↗</span></a></div>
         </div>
-        <p>
-          <span data-fr>Un jeu de duels de sorciers en multijoueur local (2 à 4 joueurs) : chacun personnalise l'équipement et l'apparence de son sorcier, puis on s'affronte jusqu'au dernier debout. Le projet est né d'un game jam remporté à l'hiver 2026, puis a été poursuivi jusqu'à sa sortie sur le Nintendo eShop.</span>
-          <span data-en>A local multiplayer wizard-dueling game (2 to 4 players): everyone customizes their wizard's gear and look, then it's last one standing. It started as a game jam we won in winter 2026 and was carried all the way to release on the Nintendo eShop.</span>
-        </p>
-        <div class="cols">
-          <div>
-            <h4><span data-fr>Mon rôle</span><span data-en>My role</span></h4>
-            <ul class="clean">
-              <li><span data-fr>Lead du projet : liaison avec les professeurs et suivi de l'avancement</span><span data-en>Project lead: point of contact with faculty and progress tracking</span></li>
-              <li><span data-fr>Coordination de l'équipe de programmation</span><span data-en>Coordinated the programming team</span></li>
-              <li><span data-fr>Gestion du projet en sprints (Scrum)</span><span data-en>Ran the project in sprints (Scrum)</span></li>
-            </ul>
-          </div>
-          <div>
-            <h4><span data-fr>Ce que j'ai programmé</span><span data-en>What I built</span></h4>
-            <ul class="clean">
-              <li><span data-fr>La plupart des sorts du jeu</span><span data-en>Most of the game's spells</span></li>
-              <li><span data-fr>Une partie du character controller et des déplacements</span><span data-en>Part of the character controller and movement</span></li>
-              <li><span data-fr>Optimisation pour la Switch avec le Profiler de Unity</span><span data-en>Switch performance optimization with the Unity Profiler</span></li>
-              <li><span data-fr>Caméra dynamique (Cinemachine, Group Framing) qui garde tous les joueurs à l'écran</span><span data-en>Dynamic camera (Cinemachine Group Framing) that keeps every player on screen</span></li>
-            </ul>
-          </div>
-        </div>
-        <ul class="tags"><li>Unity</li><li>C#</li><li>Gameplay</li><li>Profiler</li><li>Cinemachine</li><li>Nintendo Switch</li><li><span data-fr>Lead</span><span data-en>Lead</span></li></ul>
-        <div class="cta" style="margin-top:22px">
-          <a class="btn primary" href="https://www.nintendo.com/us/store/products/wizboyz-switch/" target="_blank" rel="noopener"><span data-fr>Page Nintendo eShop</span><span data-en>Nintendo eShop page</span></a>
+        <div class="notes">
+          <h4><span data-fr>Mon rôle</span><span data-en>My role</span></h4>
+          <ul>
+            <li><span data-fr>Lead du projet : liaison avec les professeurs et suivi de l'avancement</span><span data-en>Project lead: point of contact with faculty and progress tracking</span></li>
+            <li><span data-fr>Coordination de l'équipe de programmation</span><span data-en>Coordinated the programming team</span></li>
+            <li><span data-fr>Gestion du projet en sprints (Scrum)</span><span data-en>Ran the project in sprints (Scrum)</span></li>
+          </ul>
+          <h4><span data-fr>Ce que j'ai programmé</span><span data-en>What I built</span></h4>
+          <ul>
+            <li><span data-fr>La plupart des sorts du jeu</span><span data-en>Most of the game's spells</span></li>
+            <li><span data-fr>Une partie du character controller et des déplacements</span><span data-en>Part of the character controller and movement</span></li>
+            <li><span data-fr>Optimisation pour la Switch avec le Profiler de Unity</span><span data-en>Switch performance optimization with the Unity Profiler</span></li>
+            <li><span data-fr>Caméra dynamique (Cinemachine, Group Framing) qui garde tous les joueurs à l'écran</span><span data-en>Dynamic camera (Cinemachine Group Framing) that keeps every player on screen</span></li>
+          </ul>
         </div>
       </div>
     </article>
 
-    <div class="grid" style="margin-top:20px">
-      <article class="card" style="grid-column:1/-1;padding:0;overflow:hidden">
-        <video src="media/bloodpact.mp4" poster="media/bloodpact.jpg" autoplay muted loop playsinline style="display:block;width:100%;aspect-ratio:16/9;background:#000"></video>
-        <div style="padding:24px">
-        <h3>Blood Pact</h3>
-        <div class="meta">Unity · <span data-fr>Game jam de l'UQAT, automne 2026 · projet primé · équipe de 5 programmeurs</span><span data-en>UQAT game jam, fall 2026 · award-winning · team of 5 programmers</span></div>
-        <p><span data-fr>Un combat entièrement basé sur la physique : on saisit les armes au clic gauche et au clic droit, puis on frappe en bougeant la caméra. Un coup fait des dégâts seulement si l'arme frappe assez vite.</span><span data-en>Fully physics-based combat: grab weapons with left and right click, then swing by moving the camera. A hit only deals damage if the weapon is moving fast enough.</span></p>
-        <ul class="clean">
-          <li><span data-fr>Character controller et mains physiques contrôlées par des ressorts</span><span data-en>Character controller and physics hands driven by springs</span></li>
-          <li><span data-fr>Toutes les interactions des mains : prise des épées et des boucliers</span><span data-en>All hand interactions: picking up swords and shields</span></li>
-          <li><span data-fr>Système de dégâts basé sur la vélocité des armes</span><span data-en>Weapon-velocity damage system</span></li>
-        </ul>
-        <ul class="tags"><li>Unity</li><li>C#</li><li><span data-fr>Physique</span><span data-en>Physics</span></li><li><span data-fr>Ressorts</span><span data-en>Springs</span></li></ul>
-        <div class="cta" style="margin-top:22px"><a class="btn primary" href="https://coffeeempire.itch.io/blood-pact" target="_blank" rel="noopener"><span data-fr>Jouer sur itch.io</span><span data-en>Play on itch.io</span></a></div>
+    <article class="proj">
+      <div class="media">
+        <video src="media/bloodpact.mp4" poster="media/bloodpact.jpg" autoplay muted loop playsinline></video>
+        <span class="num">02</span>
+        <span class="eng">Unity / 2026</span>
+        <a class="go" href="https://coffeeempire.itch.io/blood-pact" target="_blank" rel="noopener" aria-label="itch.io">↗</a>
       </div>
-      </article>
-      <article class="card" style="grid-column:1/-1">
-        <h3>Ubisoft Game Lab Competition 2027</h3>
-        <div class="meta"><span data-fr>En cours · équipe de 8</span><span data-en>In progress · team of 8</span></div>
-        <p><span data-fr>Inscrit au concours interuniversitaire d'Ubisoft Montréal avec une équipe de 8 personnes.</span><span data-en>Registered for Ubisoft Montréal's inter-university competition with a team of 8.</span></p>
-      </article>
-    </div>
+      <div class="phead"><span><span data-fr>Game jam de l'UQAT · automne 2026 · projet primé</span><span data-en>UQAT game jam · fall 2026 · award-winning</span></span><span><span data-fr>5 programmeurs</span><span data-en>5 programmers</span></span></div>
+      <h3>Blood Pact</h3>
+      <div class="pbody">
+        <div>
+          <p><span data-fr>Un combat entièrement basé sur la physique : on saisit les armes au clic gauche et au clic droit, puis on frappe en bougeant la caméra. Un coup fait des dégâts seulement si l'arme frappe assez vite.</span><span data-en>Fully physics-based combat: grab weapons with left and right click, then swing by moving the camera. A hit only deals damage if the weapon is moving fast enough.</span></p>
+          <ul class="tags"><li>Unity</li><li>C#</li><li><span data-fr>Physique</span><span data-en>Physics</span></li><li><span data-fr>Ressorts</span><span data-en>Springs</span></li></ul>
+          <div class="actions"><a class="ulink" href="https://coffeeempire.itch.io/blood-pact" target="_blank" rel="noopener"><span data-fr>Jouer sur itch.io</span><span data-en>Play on itch.io</span> <span class="arr">↗</span></a></div>
+        </div>
+        <div class="notes">
+          <h4><span data-fr>Ce que j'ai programmé</span><span data-en>What I built</span></h4>
+          <ul>
+            <li><span data-fr>Character controller et mains physiques contrôlées par des ressorts</span><span data-en>Character controller and physics hands driven by springs</span></li>
+            <li><span data-fr>Toutes les interactions des mains : prise des épées et des boucliers</span><span data-en>All hand interactions: picking up swords and shields</span></li>
+            <li><span data-fr>Système de dégâts basé sur la vélocité des armes</span><span data-en>Weapon-velocity damage system</span></li>
+          </ul>
+        </div>
+      </div>
+    </article>
 
-    <h2 style="margin-top:48px;font-size:24px"><span data-fr>Autres projets</span><span data-en>Other projects</span></h2>
-    <div class="grid">
-      <article class="card" style="grid-column:1/-1;padding:0;overflow:hidden">
-        <video src="media/tetris.mp4" poster="media/tetris.jpg" autoplay muted loop playsinline style="display:block;width:100%;aspect-ratio:852/480;background:#000"></video>
-        <div style="padding:24px">
-          <h3><span data-fr>Tetris mou</span><span data-en>Soft-body Tetris</span></h3>
-          <div class="meta">C++ · AcademiaEngine · <span data-fr>projet de fin de session, cours Physique pour la jouabilité · décembre 2026</span><span data-en>end-of-term project, Physics for Gameplay course · December 2026</span></div>
+    <article class="proj plain">
+      <div class="phead" style="margin-top:0"><span><span data-fr>En cours</span><span data-en>In progress</span></span><span><span data-fr>Équipe de 8</span><span data-en>Team of 8</span></span></div>
+      <h3>Ubisoft Game Lab Competition 2027</h3>
+      <p><span data-fr>Inscrit au concours interuniversitaire d'Ubisoft Montréal avec une équipe de 8 personnes.</span><span data-en>Registered for Ubisoft Montréal's inter-university competition with a team of 8.</span></p>
+    </article>
+
+    <div class="sub"><span class="kicker" style="margin:0">01.b</span><h2><span data-fr>Autres projets</span><span data-en>Other projects</span></h2></div>
+
+    <article class="proj">
+      <div class="media">
+        <video src="media/tetris.mp4" poster="media/tetris.jpg" autoplay muted loop playsinline></video>
+        <span class="num">03</span>
+        <span class="eng">C++ · AcademiaEngine / 2026</span>
+      </div>
+      <div class="phead"><span><span data-fr>Projet de fin de session · cours Physique pour la jouabilité</span><span data-en>End-of-term project · Physics for Gameplay course</span></span><span><span data-fr>Décembre 2026</span><span data-en>December 2026</span></span></div>
+      <h3><span data-fr>Tetris mou</span><span data-en>Soft-body Tetris</span></h3>
+      <div class="pbody">
+        <div>
           <p><span data-fr>Un Tetris où chaque pièce est un corps mou : chaque bloc est fait de 4 balles reliées par des ressorts, et les blocs d'une pièce sont collés entre eux par d'autres ressorts. Les pièces tombent, rebondissent, se tordent et s'empilent. Des bombes bloquent les lignes et explosent en projetant les blocs autour.</span><span data-en>A Tetris where every piece is a soft body: each block is 4 balls joined by springs, and a piece's blocks are glued together by more springs. Pieces fall, bounce, bend and stack. Bombs block lines, then explode and fling nearby blocks.</span></p>
-          <div class="cols">
-            <div>
-              <h4><span data-fr>Gameplay et physique</span><span data-en>Gameplay and physics</span></h4>
-              <ul class="clean">
-                <li><span data-fr>Pièces en corps mous (balles et ressorts), contrôle par forces</span><span data-en>Soft-body pieces (balls and springs), force-based control</span></li>
-                <li><span data-fr>Détection des lignes par bandes et suppression propre des ressorts</span><span data-en>Band-based line detection with safe spring removal</span></li>
-                <li><span data-fr>Bombes à 3 vies avec explosion physique (requête de chevauchement)</span><span data-en>3-life bombs with a physics explosion (overlap query)</span></li>
-              </ul>
-            </div>
-            <div>
-              <h4><span data-fr>Ajouts au moteur</span><span data-en>Engine additions</span></h4>
-              <ul class="clean">
-                <li><span data-fr>Broad phase en grille uniforme : chaque balle ne teste que les 9 cases voisines</span><span data-en>Uniform-grid broad phase: each ball only tests its 9 neighbouring cells</span></li>
-                <li><span data-fr>Protection contre les NaN dans le solveur de ressorts</span><span data-en>NaN guard in the spring solver</span></li>
-                <li><span data-fr>Débogage avec le débogueur de Rider, le Profiler et des vues debug</span><span data-en>Debugged with Rider's debugger, the profiler and debug views</span></li>
-              </ul>
-            </div>
-          </div>
           <ul class="tags"><li>C++</li><li><span data-fr>Corps mous</span><span data-en>Soft bodies</span></li><li>Broad phase</li><li>Profiler</li><li>Rider</li></ul>
         </div>
-      </article>
-      <article class="card" style="grid-column:1/-1;padding:0;overflow:hidden">
-        <video src="media/donjon.mp4" poster="media/donjon.jpg" autoplay muted loop playsinline style="display:block;width:100%;aspect-ratio:722/412;background:#000"></video>
-        <div style="padding:24px">
-          <h3><span data-fr>Donjon procédural</span><span data-en>Procedural dungeon</span></h3>
-          <div class="meta">Unreal Engine 5 · <span data-fr>projet en cours</span><span data-en>in progress</span></div>
+        <div class="notes">
+          <h4><span data-fr>Gameplay et physique</span><span data-en>Gameplay and physics</span></h4>
+          <ul>
+            <li><span data-fr>Pièces en corps mous (balles et ressorts), contrôle par forces</span><span data-en>Soft-body pieces (balls and springs), force-based control</span></li>
+            <li><span data-fr>Détection des lignes par bandes et suppression propre des ressorts</span><span data-en>Band-based line detection with safe spring removal</span></li>
+            <li><span data-fr>Bombes à 3 vies avec explosion physique (requête de chevauchement)</span><span data-en>3-life bombs with a physics explosion (overlap query)</span></li>
+          </ul>
+          <h4><span data-fr>Ajouts au moteur</span><span data-en>Engine additions</span></h4>
+          <ul>
+            <li><span data-fr>Broad phase en grille uniforme : chaque balle ne teste que les 9 cases voisines</span><span data-en>Uniform-grid broad phase: each ball only tests its 9 neighbouring cells</span></li>
+            <li><span data-fr>Protection contre les NaN dans le solveur de ressorts</span><span data-en>NaN guard in the spring solver</span></li>
+            <li><span data-fr>Débogage avec le débogueur de Rider, le Profiler et des vues debug</span><span data-en>Debugged with Rider's debugger, the profiler and debug views</span></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div class="media">
+        <video src="media/donjon.mp4" poster="media/donjon.jpg" autoplay muted loop playsinline></video>
+        <span class="num">04</span>
+        <span class="eng">Unreal Engine 5 / 2026</span>
+      </div>
+      <div class="phead"><span><span data-fr>Génération procédurale · Blueprints</span><span data-en>Procedural generation · Blueprints</span></span><span><span data-fr>Projet en cours</span><span data-en>In progress</span></span></div>
+      <h3><span data-fr>Donjon procédural</span><span data-en>Procedural dungeon</span></h3>
+      <div class="pbody">
+        <div>
           <p><span data-fr>Un générateur de donjon dans Unreal Engine : des pièces modulaires (salles, escaliers, coins, murs de fin) sont assemblées procéduralement, et chaque génération produit une nouvelle disposition, jouable ensuite à la troisième personne. Toutes les salles sont modulaires et modifiables, ce qui rend facile l'ajout de nouveaux assets.</span><span data-en>A dungeon generator in Unreal Engine: modular rooms (halls, stairs, corners, end walls) are assembled procedurally, and every run produces a new layout that can then be played in third person. Every room is modular and editable, which makes it easy to drop in new assets.</span></p>
           <ul class="tags"><li>Unreal Engine 5</li><li>Blueprints</li><li><span data-fr>Génération procédurale</span><span data-en>Procedural generation</span></li></ul>
-          <h4 class="pieces-h"><span data-fr>Les pièces modulaires</span><span data-en>The modular pieces</span></h4>
-          <p class="pieces-p"><span data-fr>Chaque pièce est un Blueprint modifiable, avec ses points d'apparition de coffres, ses sorties et sa géométrie. Le générateur les assemble par leurs sorties.</span><span data-en>Each piece is an editable Blueprint with its own chest spawn points, exits and geometry. The generator snaps them together by their exits.</span></p>
-          <div class="pieces"><figure><img src="media/piece-room1.jpg" alt="BP_Room1" loading="lazy"><figcaption>BP_Room1</figcaption></figure><figure><img src="media/piece-room3.jpg" alt="BP_Room3" loading="lazy"><figcaption>BP_Room3</figcaption></figure><figure><img src="media/piece-room5.jpg" alt="BP_Room5" loading="lazy"><figcaption>BP_Room5</figcaption></figure><figure><img src="media/piece-corner.jpg" alt="BP_RoomCornerStair" loading="lazy"><figcaption>BP_RoomCornerStair</figcaption></figure><figure><img src="media/piece-stairs.jpg" alt="BP_RoomStairs" loading="lazy"><figcaption>BP_RoomStairs</figcaption></figure><figure><img src="media/piece-start.jpg" alt="BP_RoomStart" loading="lazy"><figcaption>BP_RoomStart</figcaption></figure></div>
-
         </div>
-      </article>
-      <article class="card">
-        <h3><span data-fr>Plugin d'UI pour Unreal</span><span data-en>Unreal UI plugin</span></h3>
-        <div class="meta">Unreal Engine · <span data-fr>projet personnel en cours</span><span data-en>personal project, in progress</span></div>
-        <p><span data-fr>Un plugin qui facilite la création d'interfaces dans Unreal, pensé d'abord pour être pratique au quotidien.</span><span data-en>A plugin that streamlines building UI in Unreal, designed for everyday practicality first.</span></p>
-        <ul class="tags"><li>Unreal Engine</li><li>Plugin</li><li>UI</li><li><span data-fr>Outils</span><span data-en>Tools</span></li></ul>
-      </article>
-    </div>
-  </section>
-
-  <section id="competences">
-    <h2><span data-fr>Compétences</span><span data-en>Skills</span></h2>
-    <div class="skills">
-      <div>
-        <h4><span data-fr>Moteurs et outils</span><span data-en>Engines and tools</span></h4>
-        <ul class="clean"><li>Unity</li><li>Unreal Engine</li><li>Perforce</li><li>Unity Profiler</li></ul>
+        <div class="notes">
+          <h4 class="pieces-h" style="margin-top:0"><span data-fr>Les pièces modulaires</span><span data-en>The modular pieces</span></h4>
+          <p class="pieces-p"><span data-fr>Chaque pièce est un Blueprint modifiable, avec ses points d'apparition de coffres, ses sorties et sa géométrie. Le générateur les assemble par leurs sorties.</span><span data-en>Each piece is an editable Blueprint with its own chest spawn points, exits and geometry. The generator snaps them together by their exits.</span></p>
+        </div>
       </div>
-      <div>
-        <h4><span data-fr>Programmation</span><span data-en>Programming</span></h4>
-        <ul class="clean">
-          <li>C#, C++</li>
-          <li><span data-fr>Gameplay et systèmes de sorts</span><span data-en>Gameplay and spell systems</span></li>
-          <li><span data-fr>Character controller</span><span data-en>Character controller</span></li>
-          <li><span data-fr>Optimisation sur console</span><span data-en>Console optimization</span></li>
-          <li><span data-fr>Génération procédurale</span><span data-en>Procedural generation</span></li>
-          <li><span data-fr>Plugins et outils Unreal</span><span data-en>Unreal plugins and tools</span></li>
-          <li><span data-fr>Physique de corps mous</span><span data-en>Soft-body physics</span></li>
-        </ul>
-      </div>
-      <div>
-        <h4><span data-fr>Équipe</span><span data-en>Teamwork</span></h4>
-        <ul class="clean">
-          <li><span data-fr>Lead de projet</span><span data-en>Project lead</span></li>
-          <li><span data-fr>Gestion en sprints (Scrum)</span><span data-en>Sprint-based workflow (Scrum)</span></li>
-          <li><span data-fr>Équipes multidisciplinaires (10+)</span><span data-en>Multidisciplinary teams (10+)</span></li>
-          <li><span data-fr>Français et anglais</span><span data-en>French and English</span></li>
-        </ul>
+      <div class="pieces" style="margin-top:22px"><figure><img src="media/piece-room1.jpg" alt="BP_Room1" loading="lazy"><figcaption>BP_Room1</figcaption></figure><figure><img src="media/piece-room3.jpg" alt="BP_Room3" loading="lazy"><figcaption>BP_Room3</figcaption></figure><figure><img src="media/piece-room5.jpg" alt="BP_Room5" loading="lazy"><figcaption>BP_Room5</figcaption></figure><figure><img src="media/piece-corner.jpg" alt="BP_RoomCornerStair" loading="lazy"><figcaption>BP_RoomCornerStair</figcaption></figure><figure><img src="media/piece-stairs.jpg" alt="BP_RoomStairs" loading="lazy"><figcaption>BP_RoomStairs</figcaption></figure><figure><img src="media/piece-start.jpg" alt="BP_RoomStart" loading="lazy"><figcaption>BP_RoomStart</figcaption></figure></div>
+    </article>
+
+    <article class="proj plain" style="margin-bottom:0">
+      <div class="phead" style="margin-top:0"><span>Unreal Engine</span><span><span data-fr>Projet personnel en cours</span><span data-en>Personal project, in progress</span></span></div>
+      <h3><span data-fr>Plugin d'UI pour Unreal</span><span data-en>Unreal UI plugin</span></h3>
+      <p><span data-fr>Un plugin qui facilite la création d'interfaces dans Unreal, pensé d'abord pour être pratique au quotidien.</span><span data-en>A plugin that streamlines building UI in Unreal, designed for everyday practicality first.</span></p>
+      <ul class="tags"><li>Unreal Engine</li><li>Plugin</li><li>UI</li><li><span data-fr>Outils</span><span data-en>Tools</span></li></ul>
+    </article>
+  </div>
+</section>
+
+<section class="dark" id="competences">
+  <div class="wrap split">
+    <div class="side"><div class="n">02</div><div class="t"><span data-fr>Ce que<br>je sais faire</span><span data-en>What<br>I can do</span></div></div>
+    <div>
+      <p class="kicker" style="color:#cfd4de"><span data-fr>Boîte à outils</span><span data-en>Toolbox</span></p>
+      <h2><span data-fr>Compétences</span><span data-en>Skills</span></h2>
+      <div class="rows">
+        <div class="row"><h4><span data-fr>Moteurs et outils</span><span data-en>Engines and tools</span></h4>
+          <ul class="chips"><li>Unity</li><li>Unreal Engine</li><li>Perforce</li><li>Unity Profiler</li></ul></div>
+        <div class="row"><h4><span data-fr>Programmation</span><span data-en>Programming</span></h4>
+          <ul class="chips">
+            <li>C#, C++</li>
+            <li><span data-fr>Gameplay et systèmes de sorts</span><span data-en>Gameplay and spell systems</span></li>
+            <li>Character controller</li>
+            <li><span data-fr>Optimisation sur console</span><span data-en>Console optimization</span></li>
+            <li><span data-fr>Génération procédurale</span><span data-en>Procedural generation</span></li>
+            <li><span data-fr>Plugins et outils Unreal</span><span data-en>Unreal plugins and tools</span></li>
+            <li><span data-fr>Physique de corps mous</span><span data-en>Soft-body physics</span></li>
+          </ul></div>
+        <div class="row"><h4><span data-fr>Équipe</span><span data-en>Teamwork</span></h4>
+          <ul class="chips">
+            <li><span data-fr>Lead de projet</span><span data-en>Project lead</span></li>
+            <li><span data-fr>Gestion en sprints (Scrum)</span><span data-en>Sprint-based workflow (Scrum)</span></li>
+            <li><span data-fr>Équipes multidisciplinaires (10+)</span><span data-en>Multidisciplinary teams (10+)</span></li>
+            <li><span data-fr>Français et anglais</span><span data-en>French and English</span></li>
+          </ul></div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="parcours">
-    <h2><span data-fr>Parcours</span><span data-en>Background</span></h2>
-    <div class="grid">
-      <article class="card">
-        <h3><span data-fr>Formation</span><span data-en>Education</span></h3>
-        <ul class="clean">
-          <li><span data-fr><b>Bac en création de jeux vidéo, profil programmation</b> · UQAT · 2025 – 2028 (fin prévue)</span><span data-en><b>BA in video game creation, programming track</b> · UQAT · 2025 – 2028 (expected)</span></li>
-          <li><span data-fr><b>DEC en sciences humaines, profil avec mathématiques</b> · 2025</span><span data-en><b>College diploma in social sciences, with mathematics</b> · 2025</span></li>
-        </ul>
-      </article>
-      <article class="card">
-        <h3><span data-fr>Engagement</span><span data-en>Involvement</span></h3>
-        <ul class="clean">
-          <li><span data-fr>Association étudiante AGEM (2022 – 2025)</span><span data-en>AGEM student association (2022 – 2025)</span></li>
-          <li><span data-fr>Bénévole au Triathlon Laval (2022 – 2025)</span><span data-en>Volunteer at Triathlon Laval (2022 – 2025)</span></li>
-          <li><span data-fr>Athlète en triathlon aux Jeux du Québec (2022)</span><span data-en>Triathlete at the Jeux du Québec (2022)</span></li>
-          <li><span data-fr>Compétitions de Super Smash Bros. Ultimate</span><span data-en>Super Smash Bros. Ultimate tournaments</span></li>
-        </ul>
-      </article>
+<section class="dark" id="parcours" style="padding-top:0">
+  <div class="wrap split">
+    <div class="side"><div class="n">03</div><div class="t"><span data-fr>D'où<br>je viens</span><span data-en>Where<br>I come from</span></div></div>
+    <div>
+      <h2><span data-fr>Parcours</span><span data-en>Background</span></h2>
+      <div class="rows">
+        <div class="row"><h4><span data-fr>Formation</span><span data-en>Education</span></h4>
+          <ul>
+            <li><span data-fr><b>Bac en création de jeux vidéo, profil programmation</b> · UQAT · 2025 – 2028 (fin prévue)</span><span data-en><b>BA in video game creation, programming track</b> · UQAT · 2025 – 2028 (expected)</span></li>
+            <li><span data-fr><b>DEC en sciences humaines, profil avec mathématiques</b> · 2025</span><span data-en><b>College diploma in social sciences, with mathematics</b> · 2025</span></li>
+          </ul></div>
+        <div class="row"><h4><span data-fr>Engagement</span><span data-en>Involvement</span></h4>
+          <ul>
+            <li><span data-fr>Association étudiante AGEM (2022 – 2025)</span><span data-en>AGEM student association (2022 – 2025)</span></li>
+            <li><span data-fr>Bénévole au Triathlon Laval (2022 – 2025)</span><span data-en>Volunteer at Triathlon Laval (2022 – 2025)</span></li>
+            <li><span data-fr>Athlète en triathlon aux Jeux du Québec (2022)</span><span data-en>Triathlete at the Jeux du Québec (2022)</span></li>
+            <li><span data-fr>Compétitions de Super Smash Bros. Ultimate</span><span data-en>Super Smash Bros. Ultimate tournaments</span></li>
+          </ul></div>
+      </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="contact">
+<section class="gold" id="contact">
+  <div class="wrap">
+    <p class="kicker">04 · Contact</p>
     <h2>Contact</h2>
-    <p>
-      <span data-fr>Écrivez-moi :</span>
-      <span data-en>Reach me at:</span>
-      <a href="mailto:felixaubertin@gmail.com">felixaubertin@gmail.com</a> · <a href="https://github.com/Tifiel24" target="_blank" rel="noopener">GitHub</a>
-    </p>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap">© 2026 Félix Aubertin · <span data-fr>Wizboyz est publié par l'UQAT.</span><span data-en>Wizboyz is published by UQAT.</span></div>
-</footer>
+    <div class="contact">
+      <p><span data-fr>Écrivez-moi :</span><span data-en>Reach me at:</span></p>
+      <div style="display:flex;flex-direction:column;gap:22px">
+        <a class="ulink" href="mailto:felixaubertin@gmail.com">felixaubertin@gmail.com <span class="arr">↗</span></a>
+        <a class="ulink" href="https://github.com/Tifiel24" target="_blank" rel="noopener">GitHub <span class="arr">↗</span></a>
+      </div>
+    </div>
+    <div class="foot">
+      <span>© 2026 Félix Aubertin · <span data-fr>Wizboyz est publié par l'UQAT.</span><span data-en>Wizboyz is published by UQAT.</span></span>
+      <nav><a href="mailto:felixaubertin@gmail.com">Email</a><a href="https://github.com/Tifiel24" target="_blank" rel="noopener">GitHub</a><a href="cv-felix-aubertin.pdf">CV</a><a href="#"><span data-fr>Haut de page ↑</span><span data-en>Back to top ↑</span></a></nav>
+    </div>
+  </div>
+</section>
 
 <script>
   const btn = document.getElementById('lang');
-  function set(l){ document.documentElement.lang = l; btn.textContent = l === 'fr' ? 'EN' : 'FR'; try{localStorage.setItem('lang', l)}catch(e){} }
+  function set(l){ document.documentElement.lang = l; btn.querySelector('.fr').className = 'fr' + (l === 'fr' ? ' on' : ''); btn.querySelector('.en').className = 'en' + (l === 'en' ? ' on' : ''); try{localStorage.setItem('lang', l)}catch(e){} }
   btn.addEventListener('click', () => set(document.documentElement.lang === 'fr' ? 'en' : 'fr'));
   let saved = null; try{ saved = localStorage.getItem('lang') }catch(e){}
   set(saved || 'fr');
+
+  const reel = document.getElementById('reel'), rb = document.getElementById('reelBtn');
+  rb.addEventListener('click', () => {
+    if (reel.paused) { reel.play(); rb.innerHTML = '<i>❚❚</i><span data-fr>Arrêter la vidéo</span><span data-en>Pause video</span>'; }
+    else { reel.pause(); rb.innerHTML = '<i>▶</i><span data-fr>Relancer la vidéo</span><span data-en>Play video</span>'; }
+  });
 </script>
 </body>
 </html>
