@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Félix Aubertin · Programmeur gameplay</title>
+<meta name="description" content="Portfolio de Félix Aubertin, étudiant en programmation de jeux vidéo à l'UQAT. Programmeur gameplay sur Wizboyz (Nintendo Switch).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0f1115; --panel:#171a21; --line:#262b36; --ink:#eceef3; --muted:#9aa3b2;
+    --accent:#e8b04b; --accent-ink:#1a1407; --link:#f1c46e;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+  a{color:var(--link)}
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px}
+  header.top{position:sticky;top:0;z-index:5;background:rgba(15,17,21,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+  .brand{font-family:Fraunces,serif;font-weight:800;font-size:18px;letter-spacing:.2px;color:var(--ink);text-decoration:none}
+  nav{display:flex;gap:20px;align-items:center;font-size:14px}
+  nav a{color:var(--muted);text-decoration:none}
+  nav a:hover{color:var(--ink)}
+  .lang{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:4px 12px;font:600 12px Inter,sans-serif;cursor:pointer}
+  .hero{padding:88px 0 56px}
+  .eyebrow{color:var(--accent);font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+  h1{font-family:Fraunces,serif;font-weight:800;font-size:clamp(40px,7vw,68px);line-height:1.05;margin:12px 0 18px}
+  .lede{font-size:19px;color:#cfd4de;max-width:680px;margin:0}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .btn{display:inline-block;padding:11px 18px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line);color:var(--ink)}
+  .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:40px;color:var(--muted);font-size:14px}
+  .facts b{display:block;color:var(--ink);font-size:16px}
+  section{padding:56px 0;border-top:1px solid var(--line)}
+  h2{font-family:Fraunces,serif;font-weight:600;font-size:30px;margin:0 0 24px}
+  .feature{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .feature .cover{aspect-ratio:16/9;background-color:#2a2140;background-size:cover;background-position:center;position:relative}
+  .feature .cover .badge{position:absolute;left:16px;top:16px;background:#e60012;color:#fff;font:600 12px Inter,sans-serif;padding:5px 10px;border-radius:6px}
+  .feature .body{padding:28px}
+  .feature h3{font-family:Fraunces,serif;font-size:28px;margin:0 0 4px}
+  .meta{color:var(--muted);font-size:14px;margin-bottom:16px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+  .tags li{font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:#cfd4de}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:8px}
+  .cols h4{margin:0 0 6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+  ul.clean{margin:0;padding-left:18px}
+  ul.clean li{margin:4px 0}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .card h3{font-family:Fraunces,serif;font-size:22px;margin:0 0 4px}
+  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .skills h4{margin:0 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+  footer{padding:40px 0 60px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+  [data-en]{display:none}
+  html[lang=en] [data-fr]{display:none}
+  html[lang=en] [data-en]{display:revert}
+  @media (max-width:720px){
+    nav .links{display:none}
+    .cols,.grid,.skills{grid-template-columns:1fr}
+    .hero{padding:56px 0 40px}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">Félix Aubertin</a>
+    <nav>
+      <span class="links" style="display:flex;gap:20px">
+        <a href="#projets"><span data-fr>Projets</span><span data-en>Projects</span></a>
+        <a href="#competences"><span data-fr>Compétences</span><span data-en>Skills</span></a>
+        <a href="#contact">Contact</a>
+      </span>
+      <button class="lang" id="lang" aria-label="Changer de langue / Switch language">EN</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="eyebrow"><span data-fr>Programmation de jeux vidéo · UQAT</span><span data-en>Video game programming · UQAT</span></div>
+    <h1><span data-fr>Programmeur gameplay</span><span data-en>Gameplay programmer</span></h1>
+    <p class="lede">
+      <span data-fr>Étudiant de 2e année en programmation de jeux vidéo. J'ai été lead et programmeur gameplay sur <b>Wizboyz</b>, un jeu multijoueur local publié sur le Nintendo eShop, né d'un game jam que notre équipe a remporté.</span>
+      <span data-en>Second-year video game programming student. I was project lead and gameplay programmer on <b>Wizboyz</b>, a local multiplayer game released on the Nintendo eShop that grew out of a game jam our team won.</span>
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="#projets"><span data-fr>Voir les projets</span><span data-en>See projects</span></a>
+      <a class="btn" href="cv-felix-aubertin.pdf"><span data-fr>Télécharger le CV</span><span data-en>Download résumé (FR)</span></a>
+      <a class="btn" href="mailto:felixaubertin@gmail.com">felixaubertin@gmail.com</a>
+    </div>
+    <div class="facts">
+      <div><b>Nintendo Switch</b><span data-fr>1 jeu publié</span><span data-en>1 shipped game</span></div>
+      <div><b><span data-fr>2 game jams</span><span data-en>2 game jams</span></b><span data-fr>remportés ou primés</span><span data-en>won or awarded</span></div>
+      <div><b>Unity · Unreal · Perforce</b><span data-fr>outils principaux</span><span data-en>main tools</span></div>
+      <div><b>2028</b><span data-fr>fin des études prévue</span><span data-en>expected graduation</span></div>
+    </div>
+  </div>
+
+  <section id="projets">
+    <h2><span data-fr>Projets</span><span data-en>Projects</span></h2>
+
+    <article class="feature">
+      <div class="cover" style="background-image:url('https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto/f_auto/dpr_2.0/store/software/switch/70010000129850/14e6e5699c2e6cde4b574ce70aadb79a805ebd7ba206712a5c24de5183be1ae5'), radial-gradient(circle at 30% 40%, #6b3fa0, #1d1530 70%)">
+        <span class="badge">Nintendo Switch · eShop</span>
+      </div>
+      <div class="body">
+        <h3>Wizboyz</h3>
+        <div class="meta">
+          <span data-fr>Unity · Nintendo Switch · sorti le 31 août 2026 · éditeur : UQAT · équipe d'une dizaine de personnes (3 programmeurs, 4 artistes, 3 designers)</span>
+          <span data-en>Unity · Nintendo Switch · released August 31, 2026 · publisher: UQAT · team of about ten (3 programmers, 4 artists, 3 designers)</span>
+        </div>
+        <p>
+          <span data-fr>Un jeu de duels de sorciers en multijoueur local (2 à 4 joueurs) : chacun personnalise l'équipement et l'apparence de son sorcier, puis on s'affronte jusqu'au dernier debout. Le projet est né d'un game jam remporté à l'hiver 2026, puis a été poursuivi jusqu'à sa sortie sur le Nintendo eShop.</span>
+          <span data-en>A local multiplayer wizard-dueling game (2 to 4 players): everyone customizes their wizard's gear and look, then it's last one standing. It started as a game jam we won in winter 2026 and was carried all the way to release on the Nintendo eShop.</span>
+        </p>
+        <div class="cols">
+          <div>
+            <h4><span data-fr>Mon rôle</span><span data-en>My role</span></h4>
+            <ul class="clean">
+              <li><span data-fr>Lead du projet : liaison avec les professeurs et suivi de l'avancement</span><span data-en>Project lead: point of contact with faculty and progress tracking</span></li>
+              <li><span data-fr>Coordination de l'équipe de programmation</span><span data-en>Coordinated the programming team</span></li>
+            </ul>
+          </div>
+          <div>
+            <h4><span data-fr>Ce que j'ai programmé</span><span data-en>What I built</span></h4>
+            <ul class="clean">
+              <li><span data-fr>La plupart des sorts du jeu</span><span data-en>Most of the game's spells</span></li>
+              <li><span data-fr>Une partie du character controller et des déplacements</span><span data-en>Part of the character controller and movement</span></li>
+              <li><span data-fr>Optimisation pour la Switch avec le Profiler de Unity</span><span data-en>Switch performance optimization with the Unity Profiler</span></li>
+            </ul>
+          </div>
+        </div>
+        <ul class="tags"><li>Unity</li><li>C#</li><li>Gameplay</li><li>Profiler</li><li>Nintendo Switch</li><li><span data-fr>Lead</span><span data-en>Lead</span></li></ul>
+        <div class="cta" style="margin-top:22px">
+          <a class="btn primary" href="https://www.nintendo.com/us/store/products/wizboyz-switch/" target="_blank" rel="noopener"><span data-fr>Page Nintendo eShop</span><span data-en>Nintendo eShop page</span></a>
+        </div>
+      </div>
+    </article>
+
+    <div class="grid" style="margin-top:20px">
+      <article class="card">
+        <h3>Blood Pact</h3>
+        <div class="meta"><span data-fr>Game jam · automne 2026 · projet primé</span><span data-en>Game jam · fall 2026 · award-winning</span></div>
+        <p><span data-fr>Jeu réalisé en équipe pendant un game jam, qui a remporté un prix.</span><span data-en>Team game made during a game jam, which won an award.</span></p>
+      </article>
+      <article class="card">
+        <h3>Ubisoft Game Lab Competition 2027</h3>
+        <div class="meta"><span data-fr>En cours · équipe de 8</span><span data-en>In progress · team of 8</span></div>
+        <p><span data-fr>Inscrit au concours interuniversitaire d'Ubisoft Montréal avec une équipe de 8 personnes.</span><span data-en>Registered for Ubisoft Montréal's inter-university competition with a team of 8.</span></p>
+      </article>
+    </div>
+
+    <h2 style="margin-top:48px;font-size:24px"><span data-fr>Autres projets</span><span data-en>Other projects</span></h2>
+    <div class="grid">
+      <article class="card" style="grid-column:1/-1;padding:0;overflow:hidden">
+        <video src="media/tetris.mp4" poster="media/tetris.jpg" autoplay muted loop playsinline style="display:block;width:100%;aspect-ratio:852/480;background:#000"></video>
+        <div style="padding:24px">
+          <h3><span data-fr>Tetris mou</span><span data-en>Soft-body Tetris</span></h3>
+          <div class="meta">C++ · AcademiaEngine · <span data-fr>projet de fin de session (PGJ1301) · décembre 2026</span><span data-en>end-of-term project (PGJ1301) · December 2026</span></div>
+          <p><span data-fr>Un Tetris où chaque pièce est un corps mou : chaque bloc est fait de 4 balles reliées par des ressorts, et les blocs d'une pièce sont collés entre eux par d'autres ressorts. Les pièces tombent, rebondissent, se tordent et s'empilent. Des bombes bloquent les lignes et explosent en projetant les blocs autour.</span><span data-en>A Tetris where every piece is a soft body: each block is 4 balls joined by springs, and a piece's blocks are glued together by more springs. Pieces fall, bounce, bend and stack. Bombs block lines, then explode and fling nearby blocks.</span></p>
+          <div class="cols">
+            <div>
+              <h4><span data-fr>Gameplay et physique</span><span data-en>Gameplay and physics</span></h4>
+              <ul class="clean">
+                <li><span data-fr>Pièces en corps mous (balles et ressorts), contrôle par forces</span><span data-en>Soft-body pieces (balls and springs), force-based control</span></li>
+                <li><span data-fr>Détection des lignes par bandes et suppression propre des ressorts</span><span data-en>Band-based line detection with safe spring removal</span></li>
+                <li><span data-fr>Bombes à 3 vies avec explosion physique (requête de chevauchement)</span><span data-en>3-life bombs with a physics explosion (overlap query)</span></li>
+              </ul>
+            </div>
+            <div>
+              <h4><span data-fr>Ajouts au moteur</span><span data-en>Engine additions</span></h4>
+              <ul class="clean">
+                <li><span data-fr>Broad phase en grille uniforme : chaque balle ne teste que les 9 cases voisines</span><span data-en>Uniform-grid broad phase: each ball only tests its 9 neighbouring cells</span></li>
+                <li><span data-fr>Protection contre les NaN dans le solveur de ressorts</span><span data-en>NaN guard in the spring solver</span></li>
+                <li><span data-fr>Débogage avec le débogueur de Rider, le Profiler et des vues debug</span><span data-en>Debugged with Rider's debugger, the profiler and debug views</span></li>
+              </ul>
+            </div>
+          </div>
+          <ul class="tags"><li>C++</li><li><span data-fr>Corps mous</span><span data-en>Soft bodies</span></li><li>Broad phase</li><li>Profiler</li><li>Rider</li></ul>
+        </div>
+      </article>
+      <article class="card">
+        <h3><span data-fr>Donjon procédural</span><span data-en>Procedural dungeon</span></h3>
+        <div class="meta">Unreal Engine · <span data-fr>projet personnel en cours</span><span data-en>personal project, in progress</span></div>
+        <p><span data-fr>Génération procédurale d'un petit donjon : création et assemblage des pièces dans Unreal Engine.</span><span data-en>Procedural generation of a small dungeon: building and assembling rooms in Unreal Engine.</span></p>
+        <ul class="tags"><li>Unreal Engine</li><li><span data-fr>Génération procédurale</span><span data-en>Procedural generation</span></li></ul>
+      </article>
+      <article class="card">
+        <h3><span data-fr>Plugin d'UI pour Unreal</span><span data-en>Unreal UI plugin</span></h3>
+        <div class="meta">Unreal Engine · <span data-fr>projet personnel en cours</span><span data-en>personal project, in progress</span></div>
+        <p><span data-fr>Un plugin qui facilite la création d'interfaces dans Unreal, pensé d'abord pour être pratique au quotidien.</span><span data-en>A plugin that streamlines building UI in Unreal, designed for everyday practicality first.</span></p>
+        <ul class="tags"><li>Unreal Engine</li><li>Plugin</li><li>UI</li><li><span data-fr>Outils</span><span data-en>Tools</span></li></ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="competences">
+    <h2><span data-fr>Compétences</span><span data-en>Skills</span></h2>
+    <div class="skills">
+      <div>
+        <h4><span data-fr>Moteurs et outils</span><span data-en>Engines and tools</span></h4>
+        <ul class="clean"><li>Unity</li><li>Unreal Engine</li><li>Perforce</li><li>Unity Profiler</li></ul>
+      </div>
+      <div>
+        <h4><span data-fr>Programmation</span><span data-en>Programming</span></h4>
+        <ul class="clean">
+          <li>C#, C++</li>
+          <li><span data-fr>Gameplay et systèmes de sorts</span><span data-en>Gameplay and spell systems</span></li>
+          <li><span data-fr>Character controller</span><span data-en>Character controller</span></li>
+          <li><span data-fr>Optimisation sur console</span><span data-en>Console optimization</span></li>
+          <li><span data-fr>Génération procédurale</span><span data-en>Procedural generation</span></li>
+          <li><span data-fr>Plugins et outils Unreal</span><span data-en>Unreal plugins and tools</span></li>
+          <li><span data-fr>Physique de corps mous</span><span data-en>Soft-body physics</span></li>
+        </ul>
+      </div>
+      <div>
+        <h4><span data-fr>Équipe</span><span data-en>Teamwork</span></h4>
+        <ul class="clean">
+          <li><span data-fr>Lead de projet</span><span data-en>Project lead</span></li>
+          <li><span data-fr>Équipes multidisciplinaires (10+)</span><span data-en>Multidisciplinary teams (10+)</span></li>
+          <li><span data-fr>Français et anglais</span><span data-en>French and English</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>
+      <span data-fr>Je cherche un stage en programmation gameplay. Écrivez-moi :</span>
+      <span data-en>I'm looking for a gameplay programming internship. Reach me at:</span>
+      <a href="mailto:felixaubertin@gmail.com">felixaubertin@gmail.com</a> · <a href="https://github.com/Tifiel24" target="_blank" rel="noopener">GitHub</a>
+    </p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Félix Aubertin · <span data-fr>Wizboyz est publié par l'UQAT.</span><span data-en>Wizboyz is published by UQAT.</span></div>
+</footer>
+
+<script>
+  const btn = document.getElementById('lang');
+  function set(l){ document.documentElement.lang = l; btn.textContent = l === 'fr' ? 'EN' : 'FR'; try{localStorage.setItem('lang', l)}catch(e){} }
+  btn.addEventListener('click', () => set(document.documentElement.lang === 'fr' ? 'en' : 'fr'));
+  let saved = null; try{ saved = localStorage.getItem('lang') }catch(e){}
+  set(saved || 'fr');
+</script>
+</body>
+</html>

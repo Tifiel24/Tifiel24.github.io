@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>CV · Félix Aubertin</title>
+<style>
+  @page{size:Letter;margin:0}
+  *{box-sizing:border-box}
+  body{margin:0;font:10pt/1.38 Inter,"Helvetica Neue",Arial,sans-serif;color:#1b1e24;background:#fff}
+  .page{width:8.5in;min-height:11in;padding:.5in .65in}
+  header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #1b1e24;padding-bottom:12px}
+  h1{font-family:Georgia,serif;font-size:28pt;line-height:1;margin:0}
+  .role{color:#9a6a12;font-weight:600;margin-top:6px;font-size:11.5pt}
+  .contact{text-align:right;font-size:9.5pt;line-height:1.6}
+  .contact a{color:#1b1e24;text-decoration:none}
+  h2{font-size:9.5pt;letter-spacing:.14em;text-transform:uppercase;color:#9a6a12;margin:16px 0 6px}
+  .summary{margin:10px 0 0}
+  .item{margin-bottom:9px}
+  .row{display:flex;justify-content:space-between;gap:12px}
+  .row b{font-size:11pt}
+  .when{color:#5b6170;white-space:nowrap;font-size:9.5pt}
+  .sub{color:#5b6170;font-size:9.5pt}
+  ul{margin:4px 0 0;padding-left:16px}
+  li{margin:2px 0}
+  .skills{display:grid;grid-template-columns:140px 1fr;gap:1px 12px}
+  .skills dt{font-weight:600}
+  .skills dd{margin:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div>
+      <h1>Félix Aubertin</h1>
+      <div class="role">Programmeur gameplay · Étudiant en programmation de jeux vidéo</div>
+    </div>
+    <div class="contact">
+      <a href="mailto:felixaubertin@gmail.com">felixaubertin@gmail.com</a><br>
+      Portfolio : <a href="https://tifiel24.github.io">tifiel24.github.io</a><br>
+      Citoyen canadien
+    </div>
+  </header>
+
+  <p class="summary">Étudiant de 2e année en programmation de jeux vidéo à l'UQAT. Lead et programmeur gameplay sur <b>Wizboyz</b>, un jeu multijoueur publié sur le Nintendo eShop. À l'aise avec Unity, Unreal Engine et Perforce, et habitué aux équipes multidisciplinaires. Je cherche un stage en programmation gameplay.</p>
+
+  <h2>Projets</h2>
+
+  <div class="item">
+    <div class="row"><b>Wizboyz · Lead du projet et programmeur gameplay</b><span class="when">Hiver 2026 – août 2026</span></div>
+    <div class="sub">Unity · Nintendo Switch (eShop, publié par l'UQAT) · équipe d'une dizaine de personnes : 3 programmeurs, 4 artistes, 3 designers</div>
+    <ul>
+      <li>Projet issu d'un game jam remporté par l'équipe, mené jusqu'à la sortie sur le Nintendo eShop (31 août 2026).</li>
+      <li>Programmation de la plupart des sorts du jeu et d'une partie du character controller et des déplacements.</li>
+      <li>Optimisation des performances pour la Nintendo Switch à l'aide du Profiler de Unity.</li>
+      <li>Lead du projet : liaison avec les professeurs, suivi de l'avancement et coordination de la programmation.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="row"><b>Blood Pact · Game jam</b><span class="when">Automne 2026</span></div>
+    <ul><li>Jeu réalisé en équipe dans le cadre d'un game jam ; projet récompensé par un prix.</li></ul>
+  </div>
+
+  <div class="item">
+    <div class="row"><b>Concours Ubisoft Game Lab 2027</b><span class="when">En cours</span></div>
+    <ul><li>Participant au concours interuniversitaire d'Ubisoft Montréal au sein d'une équipe de 8 personnes.</li></ul>
+  </div>
+
+  <h2>Autres projets</h2>
+  <div class="item">
+    <div class="row"><b>Donjon procédural · Unreal Engine · projet personnel</b><span class="when">En cours</span></div>
+    <ul><li>Génération procédurale d'un donjon : création et assemblage des pièces.</li></ul>
+  </div>
+  <div class="item">
+    <div class="row"><b>Plugin d'UI pour Unreal Engine · projet personnel</b><span class="when">En cours</span></div>
+    <ul><li>Plugin qui facilite la création d'interfaces dans Unreal, axé sur l'utilité au quotidien.</li></ul>
+  </div>
+  <div class="item">
+    <div class="row"><b>Tetris mou · C++ · projet de fin de session (PGJ1301)</b><span class="when">Décembre 2026</span></div>
+    <ul><li>Pièces en corps mous (balles reliées par des ressorts), lignes, bombes à explosion physique.</li><li>Ajout au moteur du cours d'une broad phase en grille uniforme et d'une protection contre les NaN ; débogage avec Rider et le Profiler.</li></ul>
+  </div>
+
+  <h2>Formation</h2>
+  <div class="item">
+    <div class="row"><b>Programmation de jeux vidéo · Université du Québec en Abitibi-Témiscamingue (UQAT)</b><span class="when">Fin prévue : 2028</span></div>
+    <div class="sub">2e année</div>
+  </div>
+
+  <h2>Compétences</h2>
+  <dl class="skills">
+    <dt>Moteurs</dt><dd>Unity, Unreal Engine</dd>
+    <dt>Langages</dt><dd>C#, C++</dd>
+    <dt>Outils</dt><dd>Perforce (gestion de versions), Unity Profiler, Rider</dd>
+    <dt>Gameplay et outils</dt><dd>Systèmes de sorts, character controller, génération procédurale, plugins Unreal, physique de corps mous, optimisation sur console</dd>
+    <dt>Travail d'équipe</dt><dd>Lead de projet, communication avec les artistes et les designers</dd>
+    <dt>Langues</dt><dd>Français, anglais</dd>
+  </dl>
+</div>
+</body>
+</html>
