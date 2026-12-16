@@ -53,6 +53,13 @@
   .card h3{font-family:Fraunces,serif;font-size:22px;margin:0 0 4px}
   .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
   .skills h4{margin:0 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+  .pieces-h{margin:22px 0 6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+  .pieces-p{margin:0 0 12px;color:#cfd4de;font-size:15px}
+  .pieces{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .pieces figure{margin:0;background:#2b2d31;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .pieces img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+  .pieces figcaption{font:600 12px Inter,sans-serif;color:#cfd4de;padding:7px 10px}
+  @media (max-width:720px){.pieces{grid-template-columns:repeat(2,1fr)}}
   footer{padding:40px 0 60px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
   [data-en]{display:none}
   html[lang=en] [data-fr]{display:none}
@@ -203,6 +210,10 @@
           <div class="meta">Unreal Engine 5 · <span data-fr>projet en cours</span><span data-en>in progress</span></div>
           <p><span data-fr>Un générateur de donjon dans Unreal Engine : des pièces modulaires (salles, escaliers, coins, murs de fin) sont assemblées procéduralement, et chaque génération produit une nouvelle disposition, jouable ensuite à la troisième personne. Toutes les salles sont modulaires et modifiables, ce qui rend facile l'ajout de nouveaux assets.</span><span data-en>A dungeon generator in Unreal Engine: modular rooms (halls, stairs, corners, end walls) are assembled procedurally, and every run produces a new layout that can then be played in third person. Every room is modular and editable, which makes it easy to drop in new assets.</span></p>
           <ul class="tags"><li>Unreal Engine 5</li><li>Blueprints</li><li><span data-fr>Génération procédurale</span><span data-en>Procedural generation</span></li></ul>
+          <h4 class="pieces-h"><span data-fr>Les pièces modulaires</span><span data-en>The modular pieces</span></h4>
+          <p class="pieces-p"><span data-fr>Chaque pièce est un Blueprint modifiable, avec ses points d'apparition de coffres, ses sorties et sa géométrie. Le générateur les assemble par leurs sorties.</span><span data-en>Each piece is an editable Blueprint with its own chest spawn points, exits and geometry. The generator snaps them together by their exits.</span></p>
+          <div class="pieces"><figure><img src="media/piece-room1.jpg" alt="BP_Room1" loading="lazy"><figcaption>BP_Room1</figcaption></figure><figure><img src="media/piece-room3.jpg" alt="BP_Room3" loading="lazy"><figcaption>BP_Room3</figcaption></figure><figure><img src="media/piece-room5.jpg" alt="BP_Room5" loading="lazy"><figcaption>BP_Room5</figcaption></figure><figure><img src="media/piece-corner.jpg" alt="BP_RoomCornerStair" loading="lazy"><figcaption>BP_RoomCornerStair</figcaption></figure><figure><img src="media/piece-stairs.jpg" alt="BP_RoomStairs" loading="lazy"><figcaption>BP_RoomStairs</figcaption></figure><figure><img src="media/piece-start.jpg" alt="BP_RoomStart" loading="lazy"><figcaption>BP_RoomStart</figcaption></figure></div>
+
         </div>
       </article>
       <article class="card">
