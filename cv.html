@@ -3,28 +3,54 @@
 <head>
 <meta charset="utf-8">
 <title>CV · Félix Aubertin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   @page{size:Letter;margin:0}
-  *{box-sizing:border-box}
-  body{margin:0;font:9.4pt/1.3 Inter,"Helvetica Neue",Arial,sans-serif;color:#1b1e24;background:#fff}
-  .page{width:8.5in;min-height:11in;padding:.45in .6in}
-  header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #1b1e24;padding-bottom:12px}
-  h1{font-family:Georgia,serif;font-size:28pt;line-height:1;margin:0}
-  .role{color:#9a6a12;font-weight:600;margin-top:6px;font-size:11.5pt}
-  .contact{text-align:right;white-space:nowrap;font-size:9.5pt;line-height:1.6}
-  .contact a{color:#1b1e24;text-decoration:none}
-  h2{font-size:9.5pt;letter-spacing:.14em;text-transform:uppercase;color:#9a6a12;margin:11px 0 4px}
-  .summary{margin:10px 0 0}
-  .item{margin-bottom:6px}
-  .row{display:flex;justify-content:space-between;gap:12px}
-  .row b{font-size:11pt}
-  .when{color:#5b6170;white-space:nowrap;font-size:9.5pt}
-  .sub{color:#5b6170;font-size:9.5pt}
-  ul{margin:4px 0 0;padding-left:16px}
-  li{margin:2px 0}
-  .skills{display:grid;grid-template-columns:140px 1fr;gap:1px 12px}
-  .skills dt{font-weight:600}
-  .skills dd{margin:0}
+  *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  :root{--ink:#1b1e24;--muted:#5d6472;--gold:#c8902b;--gold-d:#9a6a12;--dark:#14171d;--side:#f5f2ec;--line:#e4ded2}
+  body{margin:0;background:#fff;color:var(--ink);font:8.9pt/1.38 Inter,Arial,sans-serif}
+  .page{width:8.5in;height:11in;display:grid;grid-template-rows:auto 1fr;overflow:hidden}
+  header{background:var(--dark);color:#fff;padding:.34in .5in .28in;display:flex;justify-content:space-between;align-items:center;position:relative}
+  header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--gold)}
+  h1{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:30pt;line-height:1;margin:0;letter-spacing:.2px}
+  .role{color:#f1c46e;font-weight:600;font-size:11.5pt;margin-top:7px;letter-spacing:.3px}
+  .tagline{color:#b9c0cc;font-size:8.8pt;margin-top:4px}
+  .qr{display:flex;align-items:center;gap:10px;text-align:right;font-size:8.3pt;color:#cfd4de}
+  .qr img{width:.78in;height:.78in;background:#fff;padding:5px;border-radius:6px}
+  .qr b{color:#fff;display:block;font-size:9pt}
+  .body{display:grid;grid-template-columns:2.45in 1fr}
+  aside{background:var(--side);padding:.28in .26in .2in .38in;border-right:1px solid var(--line)}
+  main{padding:.26in .42in .2in .3in}
+  h2{font-size:8.3pt;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-d);margin:0 0 7px;display:flex;align-items:center;gap:8px;font-weight:700}
+  main h2::after{content:"";flex:1;height:1px;background:var(--line)}
+  section{margin-bottom:14px}
+  aside section{margin-bottom:15px}
+  .contact div{margin:3px 0;word-break:break-all}
+  .contact span{color:var(--muted);display:block;font-size:7.6pt;text-transform:uppercase;letter-spacing:.08em}
+  .chips{display:flex;flex-wrap:wrap;gap:3px}
+  .chips span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:1px 6px;font-size:7.6pt;font-weight:500}
+  .chips span.k{background:var(--dark);color:#fff;border-color:var(--dark)}
+  .sub-h{font-weight:600;font-size:7.8pt;color:var(--muted);margin:7px 0 4px;text-transform:uppercase;letter-spacing:.06em}
+  .edu{margin-bottom:7px}
+  .edu b{display:block;font-size:8.8pt}
+  .edu i{font-style:normal;color:var(--muted);font-size:8pt}
+  ul{margin:3px 0 0;padding-left:13px}
+  li{margin:1.5px 0}
+  aside ul{padding-left:12px}
+  .summary{font-size:9.4pt;line-height:1.45;margin:0 0 14px;color:#2a2e36}
+  .summary b{color:var(--ink)}
+  .proj{display:grid;grid-template-columns:1.32in 1fr;gap:11px;margin-bottom:10px}
+  .proj img{width:1.32in;height:.78in;object-fit:cover;border-radius:5px;display:block}
+  .proj .badge{display:inline-block;background:#e60012;color:#fff;font-size:6.8pt;font-weight:700;padding:1px 5px;border-radius:3px;margin-top:4px}
+  .proj .badge.gold{background:var(--gold)}
+  .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .top b{font-size:10pt}
+  .when{color:var(--muted);font-size:8pt;white-space:nowrap}
+  .meta{color:var(--muted);font-size:8pt;margin-top:1px}
+  .row-item{margin-bottom:7px}
+  .row-item .top b{font-size:9.2pt}
 </style>
 </head>
 <body>
@@ -33,78 +59,135 @@
     <div>
       <h1>Félix Aubertin</h1>
       <div class="role">Programmeur gameplay et physique</div>
+      <div class="tagline">Bac en création de jeux vidéo, profil programmation · UQAT · fin prévue en 2028</div>
     </div>
-    <div class="contact">
-      <a href="mailto:felixaubertin@gmail.com">felixaubertin@gmail.com</a><br>
-      Portfolio : <a href="https://tifiel24.github.io">tifiel24.github.io</a><br>
-      Citoyen canadien
+    <div class="qr">
+      <div><b>Portfolio et vidéos</b>tifiel24.github.io</div>
+      <img src="media/qr.svg" alt="QR code vers tifiel24.github.io">
     </div>
   </header>
 
-  <p class="summary">Étudiant de 2e année en programmation de jeux vidéo à l'UQAT. Lead et programmeur gameplay sur <b>Wizboyz</b>, un jeu multijoueur publié sur le Nintendo eShop. Passionné par les systèmes physiques (combat physique, corps mous, ressorts) et à l'aise avec Unity, Unreal Engine, C++ et Perforce. Je cherche un stage en programmation gameplay ou physique.</p>
+  <div class="body">
+    <aside>
+      <section class="contact">
+        <h2>Contact</h2>
+        <div><span>Courriel</span>felixaubertin@gmail.com</div>
+        <div><span>Portfolio</span>tifiel24.github.io</div>
+        <div><span>GitHub</span>github.com/Tifiel24</div>
+        <div><span>Statut</span>Citoyen canadien</div>
+      </section>
 
-  <h2>Projets</h2>
+      <section>
+        <h2>Compétences</h2>
+        <div class="sub-h">Moteurs et langages</div>
+        <div class="chips"><span class="k">Unity</span><span class="k">Unreal Engine 5</span><span class="k">C#</span><span class="k">C++</span><span>Blueprints</span></div>
+        <div class="sub-h">Spécialités</div>
+        <div class="chips"><span>Gameplay</span><span>Physique</span><span>Corps mous</span><span>Character controller</span><span>Génération procédurale</span><span>Caméra (Cinemachine)</span><span>Optimisation console</span></div>
+        <div class="sub-h">Outils</div>
+        <div class="chips"><span>Perforce</span><span>Rider</span><span>Unity Profiler</span></div>
+      </section>
 
-  <div class="item">
-    <div class="row"><b>Wizboyz · Lead du projet et programmeur gameplay</b><span class="when">Hiver 2026 – août 2026</span></div>
-    <div class="sub">Unity · Nintendo Switch (publié par l'UQAT) · 11 personnes : 3 programmeurs, 5 artistes, 3 designers</div>
-    <ul>
-      <li>Issu d'un game jam remporté par l'équipe ; sorti sur le Nintendo eShop le 31 août 2026.</li>
-      <li>Programmation de la plupart des sorts du jeu, d'une partie du character controller et de la caméra dynamique multijoueur (Cinemachine).</li>
-      <li>Optimisation des performances pour la Nintendo Switch à l'aide du Profiler de Unity.</li>
-      <li>Lead du projet : liaison avec les professeurs, suivi de l'avancement et coordination de la programmation.</li>
-    </ul>
-  </div>
+      <section>
+        <h2>Formation</h2>
+        <div class="edu"><b>Bac en création de jeux vidéo, profil programmation</b><i>UQAT · 2025 – 2028 (fin prévue)</i></div>
+        <div class="edu"><b>DEC en sciences humaines, profil avec mathématiques</b><i>2025</i></div>
+      </section>
 
-  <div class="item">
-    <div class="row"><b>Blood Pact · Game jam de l'UQAT (projet primé)</b><span class="when">Automne 2026</span></div>
-    <div class="sub">Unity · équipe de 5 programmeurs</div>
-    <ul><li>Character controller et mains physiques reliées par des ressorts ; prise des épées et des boucliers.</li><li>Système de dégâts basé sur la vélocité des armes, codé à deux.</li></ul>
-  </div>
+      <section>
+        <h2>Langues</h2>
+        <div>Français : langue maternelle</div>
+        <div>Anglais : intermédiaire</div>
+      </section>
 
-  <div class="item">
-    <div class="row"><b>Concours Ubisoft Game Lab 2027</b><span class="when">En cours</span></div>
-    <ul><li>Participant au concours interuniversitaire d'Ubisoft Montréal au sein d'une équipe de 8 personnes.</li></ul>
-  </div>
+      <section>
+        <h2>Engagement</h2>
+        <ul>
+          <li>Association étudiante AGEM (2022 – 2025)</li>
+          <li>Bénévole au Triathlon Laval (2022 – 2025)</li>
+          <li>Athlète en triathlon aux Jeux du Québec (2022)</li>
+        </ul>
+      </section>
 
-  <h2>Autres projets</h2>
-  <div class="item">
-    <div class="row"><b>Tetris mou · C++ · projet de fin de session (PGJ1301)</b><span class="when">Décembre 2026</span></div>
-    <ul><li>Pièces en corps mous (balles et ressorts) et bombes à explosion physique ; ajout au moteur du cours d'une broad phase en grille uniforme.</li></ul>
-  </div>
-  <div class="item">
-    <div class="row"><b>Donjon procédural et plugin d'UI · Unreal Engine 5</b><span class="when">En cours</span></div>
-    <ul><li>Générateur de donjon à salles modulaires ; plugin qui facilite la création d'interfaces dans Unreal.</li></ul>
-  </div>
+    </aside>
 
-  <h2>Formation</h2>
-  <div class="item">
-    <div class="row"><b>Baccalauréat en création de jeux vidéo, profil programmation · UQAT</b><span class="when">2025 – 2028 (fin prévue)</span></div>
-  </div>
-  <div class="item">
-    <div class="row"><b>DEC en sciences humaines, profil avec mathématiques</b><span class="when">2025</span></div>
-  </div>
+    <main>
+      <p class="summary">Étudiant de 2e année en programmation de jeux vidéo. Lead et programmeur gameplay sur <b>Wizboyz</b>, un jeu multijoueur publié sur le <b>Nintendo eShop</b>. Passionné par les systèmes physiques (combat physique, corps mous, ressorts). Je cherche un stage en programmation gameplay ou physique.</p>
 
-  <h2>Expérience et engagement</h2>
-  <div class="item">
-    <div class="row"><b>Travailleur général en usine · Lavo (saisonnier)</b><span class="when">2019 – 2025</span></div>
-    <ul><li>Assistant opérateur de ligne de production et du plastique ; reconditionnement de palettes.</li></ul>
-  </div>
-  <div class="item">
-    <div class="row"><b>Inventoriste · Comptec (temps partiel)</b><span class="when">2022 – 2023</span></div>
-  </div>
-  <div class="item">
-    <div class="row"><b>Association étudiante (AGEM) · bénévole au Triathlon Laval · athlète aux Jeux du Québec en triathlon</b><span class="when">2022 – 2025</span></div>
-  </div>
+      <section>
+        <h2>Projets</h2>
 
-  <h2>Compétences</h2>
-  <dl class="skills">
-    <dt>Moteurs et langages</dt><dd>Unity, Unreal Engine 5 · C#, C++</dd>
-    <dt>Outils</dt><dd>Perforce (gestion de versions), Unity Profiler, Rider</dd>
-    <dt>Gameplay et outils</dt><dd>Systèmes de sorts, character controller, génération procédurale, plugins Unreal, physique de corps mous, optimisation sur console</dd>
-    <dt>Langues</dt><dd>Français (langue maternelle), anglais (intermédiaire)</dd>
-    <dt>Intérêts</dt><dd>Compétitions de Super Smash Bros. Ultimate, escalade de bloc, vélo, voyages</dd>
-  </dl>
+        <div class="proj">
+          <div><img src="media/thumb-wizboyz.jpg" alt=""><span class="badge">Nintendo Switch</span></div>
+          <div>
+            <div class="top"><b>Wizboyz · Lead et programmeur gameplay</b><span class="when">Hiver – août 2026</span></div>
+            <div class="meta">Unity · publié par l'UQAT · 11 personnes : 3 programmeurs, 5 artistes, 3 designers</div>
+            <ul>
+              <li>Issu d'un game jam remporté par l'équipe ; sorti sur le Nintendo eShop le 31 août 2026.</li>
+              <li>La plupart des sorts, une partie du character controller et la caméra dynamique multijoueur (Cinemachine).</li>
+              <li>Optimisation des performances pour la Switch avec le Profiler de Unity.</li>
+              <li>Lead : liaison avec les professeurs, suivi de l'avancement, coordination de la programmation.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="proj">
+          <div><img src="media/thumb-bloodpact.jpg" alt=""><span class="badge gold">Projet primé</span></div>
+          <div>
+            <div class="top"><b>Blood Pact · Game jam de l'UQAT</b><span class="when">Automne 2026</span></div>
+            <div class="meta">Unity · équipe de 5 programmeurs · combat entièrement physique</div>
+            <ul>
+              <li>Character controller et mains physiques reliées par des ressorts ; prise des épées et des boucliers.</li>
+              <li>Système de dégâts basé sur la vélocité des armes, codé à deux.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="proj">
+          <div><img src="media/thumb-tetris.jpg" alt=""></div>
+          <div>
+            <div class="top"><b>Tetris mou · C++</b><span class="when">Décembre 2026</span></div>
+            <div class="meta">Projet de fin de session (PGJ1301) · moteur du cours</div>
+            <ul>
+              <li>Pièces en corps mous (balles et ressorts) et bombes à explosion physique.</li>
+              <li>Ajout au moteur d'une broad phase en grille uniforme et d'une protection contre les NaN.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="proj">
+          <div><img src="media/thumb-donjon.jpg" alt=""></div>
+          <div>
+            <div class="top"><b>Donjon procédural · Unreal Engine 5</b><span class="when">En cours</span></div>
+            <ul>
+              <li>Générateur de donjon à salles modulaires et modifiables ; nouvelle disposition à chaque génération.</li>
+              <li>En parallèle : un plugin qui facilite la création d'interfaces dans Unreal.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="row-item">
+          <div class="top"><b>Concours Ubisoft Game Lab 2027</b><span class="when">En cours</span></div>
+          <div class="meta">Participant au concours interuniversitaire d'Ubisoft Montréal, au sein d'une équipe de 8 personnes.</div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Expérience de travail</h2>
+        <div class="row-item">
+          <div class="top"><b>Travailleur général en usine · Lavo</b><span class="when">2019 – 2025 · saisonnier</span></div>
+          <div class="meta">Assistant opérateur de ligne de production et du plastique ; reconditionnement de palettes.</div>
+        </div>
+        <div class="row-item">
+          <div class="top"><b>Inventoriste · Comptec</b><span class="when">2022 – 2023 · temps partiel</span></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Intérêts</h2>
+        <div class="meta" style="font-size:8.6pt;color:var(--ink)">Compétitions de Super Smash Bros. Ultimate · escalade de bloc · vélo · voyages</div>
+      </section>
+    </main>
+  </div>
 </div>
 </body>
 </html>
